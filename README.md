@@ -1,7 +1,18 @@
 # Mobyze · página principal
 
-Página inicial da Mobyze (sites e aplicativos), em React + TypeScript + Tailwind, com Vite.
-O mesmo deploy serve também o site de cliente **CHIQ CELL** em `/chiqcell` (ver abaixo).
+[![CI](https://github.com/caiolhdd/MOBYZE/actions/workflows/ci.yml/badge.svg)](https://github.com/caiolhdd/MOBYZE/actions/workflows/ci.yml)
+
+Página inicial da Mobyze (sites e aplicativos) e, no mesmo deploy, o site de cliente **CHIQ CELL** em `/chiqcell`: catálogo de aparelhos com busca, filtros, comparação e orçamento pelo WhatsApp.
+
+**TypeScript · React · Vite · Tailwind CSS · Vitest · Playwright · GitHub Actions**
+
+**Destaques**
+
+- Dois sites isolados num só deploy: cada rota baixa só o próprio código, CSS e tema.
+- Catálogo da CHIQ CELL com estado de busca e filtros na URL e dados validados por esquema.
+- Painel de edição do catálogo só em desenvolvimento, fora do build de produção.
+- CI com checagem de tipos, testes unitários, build e testes de ponta a ponta no build de produção.
+
 As decisões visuais estão em [`DESIGN.md`](DESIGN.md).
 
 ## Rodar
