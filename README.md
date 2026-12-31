@@ -1,88 +1,35 @@
-# Mobyze · página principal
+# Mobyze: website and phone catalogue
 
 [![CI](https://github.com/caiolhdd/MOBYZE/actions/workflows/ci.yml/badge.svg)](https://github.com/caiolhdd/MOBYZE/actions/workflows/ci.yml)
 
-Página inicial da Mobyze (sites e aplicativos) e, no mesmo deploy, o site de cliente **CHIQ CELL** em `/chiqcell`: catálogo de aparelhos com busca, filtros, comparação e orçamento pelo WhatsApp.
+English · [Português](README.pt-BR.md)
+
+The Mobyze home page (websites and apps) and, in the same deploy, a client site: **CHIQ CELL**, at `/chiqcell`. It is a phone catalogue with search, filters, comparison and quotes over WhatsApp.
 
 **TypeScript · React · Vite · Tailwind CSS · Vitest · Playwright · GitHub Actions**
 
-**Destaques**
+- **Two isolated sites in one deploy.** Each route downloads only its own code, CSS and theme.
+- **Search and filters live in the URL**, and the catalogue data is validated against a schema.
+- **The catalogue editor exists only in development** and stays out of the production build.
+- **CI** runs type checks, unit tests, the build, and end-to-end tests against the production build.
 
-- Dois sites isolados num só deploy: cada rota baixa só o próprio código, CSS e tema.
-- Catálogo da CHIQ CELL com estado de busca e filtros na URL e dados validados por esquema.
-- Painel de edição do catálogo só em desenvolvimento, fora do build de produção.
-- CI com checagem de tipos, testes unitários, build e testes de ponta a ponta no build de produção.
-
-As decisões visuais estão em [`DESIGN.md`](DESIGN.md).
-
-## Rodar
+## Run
 
 ```bash
 npm install
-npm run dev      # desenvolvimento
-npm run build    # checa tipos e gera dist/
-npm test         # unitários (Vitest)
-npm run test:e2e # ponta a ponta (Playwright) contra o build de produção
+npm run dev      # development
+npm run build    # checks types and writes dist/
+npm test         # unit tests (Vitest)
+npm run test:e2e # end-to-end tests (Playwright) against the production build
 ```
-O CI (`.github/workflows/ci.yml`) roda typecheck, testes, build e e2e a cada push.
 
-## Rotas
+## How the two sites stay apart
 
-| Caminho | Site |
+| Path | Site |
 |---|---|
-| `/` (e qualquer outro) | Mobyze |
+| `/` and any other | Mobyze |
 | `/chiqcell`, `/chiqcell/...` | CHIQ CELL |
 
-`src/main.tsx` decide pelo caminho (`src/rotas.ts`) e carrega **só** o chunk do site pedido, cada um com o próprio CSS e config Tailwind (`tailwind.config.js` / `tailwind.chiqcell.config.js`), para os temas não vazarem um no outro.
-O roteamento é no cliente porque a hospedagem faz fallback de SPA para o `index.html`; os e2e validam isso no build de produção.
-Para adicionar outro site de cliente: nova pasta em `src/<cliente>/` com `main.tsx` exportando `montar()`, uma regra em `src/rotas.ts` e um config Tailwind próprio.
+`src/main.tsx` reads the path (`src/rotas.ts`) and loads **only** the chunk of the requested site. Each site has its own CSS and Tailwind config, so the themes don't leak into each other. Routing happens on the client because the host falls back to `index.html`, and the end-to-end tests check this on the production build.
 
-## Contato
-
-Copie `.env.example` para `.env` e preencha o WhatsApp (país + DDD + número, só dígitos):
-
-```
-VITE_WHATSAPP_NUMBER=5511999999999
-```
-
-Sem a variável, todos os botões de contato abrem o DM do Instagram `@somosmobyze`.
-
-## Estrutura
-
-```
-src/
-├── App.tsx            composição da página e estado do serviço escolhido
-├── config.ts          Instagram e WhatsApp
-├── data/              serviços e caminhos ("por onde começar")
-├── lib/contact.ts     monta a mensagem e o link do canal
-├── sections/          Header, Hero, Statement, Services, Paths, Contact, Footer
-├── components/        Logo, Icons, Button, Reveal
-├── styles.css         tokens de cor e movimento
-├── mobyze.tsx         boot do site da Mobyze
-├── main.tsx, rotas.ts roteador de entrada
-└── chiqcell/          site CHIQ CELL (isolado, ver abaixo)
-```
-
-## Skills do projeto
-
-`.claude/skills/ui-humanizer` e `.claude/skills/revenue-centric-design`.
-Auditoria de interface: `python3 -I .claude/skills/ui-humanizer/scripts/audit.py index.html src`
-
-## CHIQ CELL (`/chiqcell`)
-
-Catálogo de aparelhos com busca, filtros e ordenação na URL, comparação de até 3 modelos e pedido de orçamento pelo WhatsApp já citando o aparelho.
-
-```
-src/chiqcell/
-├── main.tsx              boot (aplica título/metas próprios)
-├── App.tsx               página
-├── data/catalogo.json    DADOS: loja, vendedores e produtos (fonte única, validada por data/schema.ts)
-├── features/catalogo/    catálogo, comparação, janela de detalhes/orçamento e regras puras
-└── components/ui/        botão, card, badge, dialog (<dialog> nativo)
-public/chiqcell/img/      fotos (referencie como "/chiqcell/img/arquivo.jpg")
-tools/chiqcell-admin/     painel de edição (só em dev; não entra no build)
-```
-
-- Campos opcionais por produto: `preco` (sem ele: "Sob consulta"), `foto`, `condicao` (`"novo"`|`"seminovo"`), `bateria` (0–100), `disponivel` (`false` = esgotado).
-- **Painel:** com `npm run dev`, abra `/tools/chiqcell-admin/`. As alterações ficam como rascunho no navegador e aparecem em `/chiqcell` no dev server. Para publicar: **Baixar catalogo.json**, substituir `src/chiqcell/data/catalogo.json` e fazer o deploy.
-- Antes de publicar: trocar os telefones de exemplo dos vendedores e usar só fotos com direito de uso comercial.
+Setup details, folder structure and how to edit the catalogue are in the [Portuguese README](README.pt-BR.md). Design decisions are in [`DESIGN.md`](DESIGN.md) (in Portuguese).
